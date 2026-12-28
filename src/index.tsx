@@ -2,10 +2,11 @@ import './styles.css';
 import { definePterodactylExtension } from '@pterodactyl/sdk';
 import { EggRole } from './EggRole';
 import { useOpen } from './plans';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ screens, forms }) {
-        screens.register('main', () => import('./Page'), {
+        screens.register('main', named(() => import('./Page')), {
             // Minecraft eggs carry the feature "eula", proxies start with Java. Other games do not see the entry.
             // And only where Plans leaves it open. The hook first: it is not to be skipped.
             visible: function useHere({ server }) {

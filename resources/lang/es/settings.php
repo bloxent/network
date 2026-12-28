@@ -1,6 +1,6 @@
 <?php
 
-// The settings on the page Byteprint: ext-network::settings.<key>.label and .help.
+// The settings on the page Bloxent: ext-network::settings.<key>.label and .help.
 return [
     'way' => [
         'label' => 'Cómo llega un proxy a los servidores del mismo nodo',

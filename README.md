@@ -2,7 +2,7 @@
 
 Connect your Minecraft servers behind one proxy without editing a file by hand.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The page of a proxy: three servers behind one address](art/page.webp)
 
@@ -154,21 +154,21 @@ On the page of each egg the owner can say whether its servers are proxies or go 
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/network/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/network/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/network
+    blx install https://github.com/bloxent/network
 
 The queue worker of the panel has to run, as the panel itself needs it.
 
 ## With Plans
 
-With the extension [Plans](https://github.com/byteprinthq/plans) the owner of the panel decides per game and egg where this page is open and how many servers a proxy may connect. Networks that are there stay as they are; only one more server is refused, and a server where Network is closed cannot be added to one. Servers written into the proxy by hand count, but are not taken away. `tests/plans.php` tries this with a stand-in.
+With the extension [Plans](https://github.com/bloxent/plans) the owner of the panel decides per game and egg where this page is open and how many servers a proxy may connect. Networks that are there stay as they are; only one more server is refused, and a server where Network is closed cannot be added to one. Servers written into the proxy by hand count, but are not taken away. `tests/plans.php` tries this with a stand-in.
 
 ## Settings
 
@@ -210,29 +210,29 @@ switch that off.
 - FabricProxy-Lite lets nobody in without a proxy. Remove the mod before you use such a server alone again.
 - A move to a private port can only be undone while the old port is free. If another server has it by then, the page says so and changes nothing.
 - Files with YAML anchors or other rare forms are not changed; the page says so.
-- The panel's own activity page shows its sentences only in English. For any other language it needs the extension [Languages](https://github.com/byteprinthq/languages); the pages of this extension do not.
+- The panel's own activity page shows its sentences only in English. For any other language it needs the extension [Languages](https://github.com/bloxent/languages); the pages of this extension do not.
 
 ## Remove it
 
-    byp remove network
+    blx remove network
 
 Remove it while it is switched on. It then takes its table and everything in it away. Your networks go on as they are, because everything stands in the files of
 your servers, and the lines in the activity log of the servers stay, like those of the panel.
 
 If you switched it off before, it cannot do that: the table `network_changes` stays in the database. Settings in it are encrypted. Switch it on again before you
-remove it (`byp on network`), then nothing stays. Removed already? `byp undo network`, `byp on network`, `byp remove network`. The restore points byp makes before a
+remove it (`blx on network`), then nothing stays. Removed already? `blx undo network`, `blx on network`, `blx remove network`. The restore points blx makes before a
 removal are copies of the database and hold what stood in it then. If the database is busy at that moment, the table is only emptied.
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 `php tests/units.php` checks the editors for the files. `tests/live.php` adds a server, moves it to a private port, lets things fail and takes
 everything back, on real files of a test panel. `tests/ask.php` asks every route of an installed panel with and without rights.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -246,3 +246,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

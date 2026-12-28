@@ -1,6 +1,6 @@
 <?php
 
-// The settings on the page Byteprint: ext-network::settings.<key>.label and .help.
+// The settings on the page Bloxent: ext-network::settings.<key>.label and .help.
 return [
     'way' => [
         'label' => 'Как прокси обращается к серверам на том же узле',
